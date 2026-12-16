@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play - KXK Omega</title><meta name="description" content="Android apps by KXK Omega on Google Play.">
+<link rel="icon" href="../assets/avatar.png"><link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="wrap"><img src="../assets/avatar.png" alt=""><a class="brand" href="../">KXK Omega</a>
+<nav><a href="../">Home</a><a href="../play/" aria-current="page">Play</a><a href="../privacy/">Privacy</a></nav></div></header>
+<main class="wrap">
+<h1 style="margin-top:1.2em">Play</h1>
+<p class="lead">My Android apps. Only Android projects are listed here.</p>
+<div id="apps" aria-live="polite"><noscript><div class="card"><p>This list needs JavaScript. No app is published yet.</p></div></noscript></div>
+<p class="muted" style="margin-top:24px">Each app has its own page with a link to Google Play and its privacy policy.</p>
+</main>
+<script>
+fetch('apps.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(list){
+  var box=document.getElementById('apps');
+  if(!list.length){box.innerHTML='<div class="card"><h3>First app in development</h3><p class="muted">No app is published yet. New apps will appear here as soon as they are live on Google Play.</p></div>';return}
+  list.forEach(function(a){
+    var c=document.createElement('div');c.className='card';
+    var t=document.createElement('h3');t.textContent=a.name;c.appendChild(t);
+    var s=document.createElement('span');s.className='tag '+(a.status==='live'?'live':'dev');s.textContent=a.status==='live'?'Live on Google Play':'In development';c.appendChild(s);
+    var p=document.createElement('p');p.textContent=a.summary||'';c.appendChild(p);
+    if(a.playUrl){var l=document.createElement('a');l.className='btn';l.href=a.playUrl;l.textContent='Get it on Google Play';c.appendChild(l)}
+    if(a.privacyUrl){var q=document.createElement('a');q.href=a.privacyUrl;q.textContent=' Privacy policy';q.style.marginLeft='14px';c.appendChild(q)}
+    box.appendChild(c)})
+}).catch(function(){document.getElementById('apps').innerHTML='<div class="card"><p>The app list could not be loaded.</p></div>'});
+</script>
+<footer class="site"><div class="wrap"><span>&copy; 2026 KXK Omega</span><a href="../privacy/">Privacy</a><a href="mailto:kxk.omega@gmail.com">kxk.omega@gmail.com</a></div></footer></body></html>
