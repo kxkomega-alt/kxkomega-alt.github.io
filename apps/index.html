@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apps - KXK Omega</title><meta name="description" content="Android apps by KXK Omega: downloads, details and privacy policies.">
+<link rel="canonical" href="https://kxkomega-alt.github.io/apps/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b121b">
+<meta property="og:site_name" content="KXK Omega"><meta property="og:type" content="website"><meta property="og:title" content="Apps - KXK Omega"><meta property="og:description" content="Android apps by KXK Omega: downloads, details and privacy policies."><meta property="og:url" content="https://kxkomega-alt.github.io/apps/"><meta property="og:image" content="https://kxkomega-alt.github.io/assets/chess/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Apps - KXK Omega"><meta name="twitter:description" content="Android apps by KXK Omega: downloads, details and privacy policies."><meta name="twitter:image" content="https://kxkomega-alt.github.io/assets/chess/og.png">
+<link rel="stylesheet" href="/assets/style.css?v=3"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><img src="/assets/avatar.png" alt=""><a class="brand" href="/">KXK Omega</a>
+<nav aria-label="Main"><a href="/">Home</a><a href="/apps/" aria-current="page">Apps</a><a href="/privacy/">Privacy</a></nav></div></header>
+<main class="wrap" id="main">
+<h1 style="margin-top:1.2em">Apps</h1>
+<p class="lead">My Android apps. Only Android projects are listed here.</p>
+<div id="apps" class="grid" aria-live="polite">
+<noscript><article class="card app"><img class="appicon" src="/assets/chess/icon.png" width="72" height="72" alt=""><div><h3><a href="/apps/chess/">Chess</a></h3><p>Play the computer, learn the game and solve 900+ tactics puzzles.</p><a class="btn" href="/apps/chess/">Details and download</a></div></article></noscript>
+</div>
+<p class="muted" style="margin-top:24px">Each app has a page with its download, details and privacy policy.</p>
+<script>
+fetch('/apps/apps.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(list){
+  var box=document.getElementById('apps');
+  if(!list.length){box.innerHTML='<div class="card"><h3>First app in development</h3><p class="muted">No app is published yet.</p></div>';return}
+  var label={live:'Live on Google Play',apk:'Direct download',dev:'In development'};
+  list.forEach(function(a){
+    var c=document.createElement('article');c.className='card app';
+    if(a.icon){var im=document.createElement('img');im.className='appicon';im.src=a.icon;im.width=72;im.height=72;im.alt='';c.appendChild(im)}
+    var d=document.createElement('div');
+    var t=document.createElement('h3');
+    if(a.pageUrl){var tl=document.createElement('a');tl.href=a.pageUrl;tl.textContent=a.name;t.appendChild(tl)}else t.textContent=a.name;
+    d.appendChild(t);
+    var s=document.createElement('span');s.className='tag '+(a.status==='live'?'live':'dev');s.textContent=label[a.status]||a.status;d.appendChild(s);
+    var p=document.createElement('p');p.textContent=a.summary||'';d.appendChild(p);
+    if(a.playUrl){var l=document.createElement('a');l.className='btn primary';l.href=a.playUrl;l.textContent='Get it on Google Play';d.appendChild(l);d.appendChild(document.createTextNode(' '))}
+    if(a.downloadUrl){var dl=document.createElement('a');dl.className='btn'+(a.playUrl?'':' primary');dl.href=a.downloadUrl;dl.setAttribute('download','');dl.textContent='Download APK';d.appendChild(dl);d.appendChild(document.createTextNode(' '))}
+    if(a.pageUrl){var m=document.createElement('a');m.className='btn';m.href=a.pageUrl;m.textContent='Details';d.appendChild(m)}
+    if(a.privacyUrl){var q=document.createElement('a');q.href=a.privacyUrl;q.textContent='Privacy policy';q.style.marginLeft='14px';d.appendChild(q)}
+    c.appendChild(d);box.appendChild(c)})
+}).catch(function(){document.getElementById('apps').innerHTML='<div class="card"><p>The app list could not be loaded. <a href="/apps/chess/">Chess</a></p></div>'});
+</script>
+</main>
+<footer class="site"><div class="wrap"><span>&copy; 2026 KXK Omega</span><a href="/apps/">Apps</a><a href="/privacy/">Privacy</a><button type="button" data-cookie-settings>Cookie settings</button><a href="mailto:kxk.omega@gmail.com">kxk.omega@gmail.com</a></div></footer><script src="/assets/consent.js?v=3" defer></script></body></html>

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Chess",
+    "status": "apk",
+    "summary": "Play the computer, learn the game and solve 900+ tactics puzzles. Free, no ads, works offline.",
+    "icon": "/assets/chess/icon.png",
+    "pageUrl": "/apps/chess/",
+    "downloadUrl": "/downloads/chess/Chess-latest.apk",
+    "playUrl": null,
+    "privacyUrl": "/privacy/chess/"
+  }
+]

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kxkomega-alt.github.io/sitemap.xml
