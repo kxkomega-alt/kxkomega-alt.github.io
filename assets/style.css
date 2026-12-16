@@ -24,9 +24,4 @@ p.lead{color:var(--muted);font-size:1.1rem;margin:.2em 0}
 footer.site{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;color:var(--muted);font-size:.9rem}
 footer.site .wrap{display:flex;gap:18px;flex-wrap:wrap}
 @media (max-width:560px){.hero{padding-top:36px}h1{font-size:1.7rem}}
-#kxk-consent{position:fixed;left:16px;right:16px;bottom:16px;max-width:760px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 40px rgba(0,0,0,.5);z-index:50}
-#kxk-consent .kc-text{flex:1 1 360px}#kxk-consent p{margin:.3em 0 0;color:var(--muted);font-size:.92rem}
-#kxk-consent .kc-btns{display:flex;gap:10px}
-#kxk-consent button,footer.site button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--text);padding:8px 20px}
-#kxk-consent button:hover{background:rgba(127,180,214,.15)}
-footer.site button{border:0;padding:0;color:var(--accent);background:none}footer.site button:hover{text-decoration:underline}
+footer.site button{font:inherit;cursor:pointer;border:0;padding:0;color:var(--accent);background:none}footer.site button:hover{text-decoration:underline}
