@@ -1,11 +1,11 @@
 {
   "name": "Chess",
-  "version": "2.9.2",
-  "versionCode": 292,
-  "file": "Chess-v2.9.2.apk",
+  "version": "2.10.0",
+  "versionCode": 300,
+  "file": "Chess-v2.10.0.apk",
   "latest": "Chess-latest.apk",
-  "sha256": "2066286a6a41d8fc07ca51c87fbfd4d4b9fa14718e26e62b2d52c72bf79090d9",
-  "bytes": 1827132,
+  "sha256": "75cc7e974188f61709b113dd950093257909889347b146554d8107c3c82d5732",
+  "bytes": 2802940,
   "minAndroid": "8.0",
   "date": "2026-12-17"
 }
